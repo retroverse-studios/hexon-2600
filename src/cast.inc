@@ -4,8 +4,13 @@
 ; 7 is a solid line and 8 a broken one. 9 and 6 are too, and are about to change
 ; into the other. After the sixth, fire turns the pages of the reading: the
 ; two halves, the name, how things are, each line that changes, and then, when
-; they have changed, the new name and what it is turning into. RESET starts
-; again at any time.
+; they have changed, the new name and what it is turning into. While they do, left
+; and right change whose words they are. At the end, up sends the reading to a
+; phone, which is room 1. RESET starts again at any time.
+;
+; A landscape is over the bars while the reading is read: a sky for the upper half and a
+; ground for the lower. Two lines of it a frame come from its slice to the RAM. The
+; title is one too.
 
 ROOM    = 20                    ; how far up a coin can go
 
@@ -16,6 +21,8 @@ S_COUNT = 3                     ; all are down
 S_READ  = 4                     ; six lines, and their pages
 S_TURN  = 5                     ; the lines that change are changing
 S_AFTER = 6                     ; the second figure, and its pages
+S_TITLE = 7
+S_END   = 8                     ; another question, or the phone
 
 PG_HALF = 0                     ; the reading's pages
 PG_NAME = 1
@@ -24,14 +31,45 @@ PG_NONE = 3                     ; no line changes
 PG_LINE = 4                     ; to 9: the six lines
 
         SUBROUTINE
-CaInit  lda rnd                 ; the room starts once. When fire is let go decides the rest
+CaInit  lda rnd                 ; the first time, the title. When fire is let go decides the rest
         bne .on
         lda #$5A
         sta rnd
         lda #$C3
         sta rnd+2
-.on
+        jmp ToTitle
+.on     lda #$C0                ; fire brought us here. It is not a new press
+        sta held
+        lda state
+        cmp #S_END
+        bne Again
+        lda #0                  ; back from the phone: the lines, as they were left
+        sta artln
+        ldx #5
+.line   lda cast,x
+        cmp #6
+        beq .six
+        cmp #9
+        bne .same
+        lda #8+1                ; carry is set
+        sbc #1
+        bne .same
+.six    lda #7
+.same   sta lines,x
+        lsr
+        lda #1
+        bcc .broken
+        lda #3
+.broken sta style,x
+        dex
+        bpl .line
+        jsr Paint
 ; falls through
+End     lda #SAY_END
+        jsr Tell
+        lda #S_END
+        bne Go                  ; always
+
 Again   ldx #11                 ; no lines
         lda #0
 .none   sta lines,x             ; and no bars: style follows lines
@@ -42,6 +80,9 @@ Again   ldx #11                 ; no lines
         dex
         bpl .dark
         sta count
+        sta view
+        sta artln
+        sta idle
         lda #SAY_THINK
         jsr Tell
         lda #S_WAIT
@@ -50,6 +91,17 @@ Go      sta state               ; begin state A
         lda #0
         sta clock
         rts
+
+ToTitle lda #0
+        sta view
+        lda #SL_COINS
+        ldx #<TitleArt
+        ldy #>TitleArt
+        jsr Fetch
+        jsr Any
+        jsr Named
+        lda #S_TITLE
+        bne Go                  ; always
 
         SUBROUTINE
 CaWork  cmp #0
@@ -67,6 +119,7 @@ CaWork  cmp #0
         bcc .play
         jsr Again
 .play   jsr Play
+        jsr Art
 ; falls through
 
 ; Words: the next half of a line of words, if there is one to draw, and time.
@@ -95,7 +148,9 @@ WordCol .byte 12, 0, 12, 0
 
 ; Tell: put the pair of lines A of SayWords on the screen.
         SUBROUTINE
-Tell    tax
+Tell    ldy #$FF
+        sty told
+        tax
         lda SayLo,x
         ldy SayHi,x
         ldx #SL_SAY
@@ -125,7 +180,8 @@ SayHi   PAIRS SAYS, >
 
 ; Tale: page A of figure fig. 0 its name, 1 now, 2 what it turns into, 3 to 8 its lines.
         SUBROUTINE
-Tale    tax
+Tale    sta told
+        tax
         lda fig
         and #3
         tay
@@ -140,10 +196,12 @@ Tale    tax
         lsr
         lsr
         clc
-        adc #SL_WORDS
+        ldx voice               ; 16 slices each
+        adc Sixteen,x
         tax
         lda keep
         jmp Put
+Sixteen .byte SL_WORDS, SL_WORDS+16, SL_WORDS+32
 FigLo   .byte <$F000, <($F000+432), <($F000+864), <($F000+1296)
 FigHi   .byte >$F000, >($F000+432), >($F000+864), >($F000+1296)
 PageLo  .byte <0, <48, <96, <144, <192, <240, <288, <336, <384
@@ -162,12 +220,12 @@ Play    lda btn                 ; held: bit 7 is fire now, bit 6 is fire last ti
         lda PlayLo,x
         pha
         rts
-PlayLo  .byte <(Wait-1), <(Shake-1), <(Throw-1), <(Count-1), <(Read-1), <(Turn-1), <(After-1)
-PlayHi  .byte >(Wait-1), >(Shake-1), >(Throw-1), >(Count-1), >(Read-1), >(Turn-1), >(After-1)
+PlayLo  .byte <(Wait-1), <(Shake-1), <(Throw-1), <(Count-1), <(Read-1), <(Turn-1), <(After-1), <(Title-1), <(Ended-1)
+PlayHi  .byte >(Wait-1), >(Shake-1), >(Throw-1), >(Count-1), >(Read-1), >(Turn-1), >(After-1), >(Title-1), >(Ended-1)
 
         SUBROUTINE
 Wait    lda held
-        bpl .r
+        bpl .still
         cmp #$80                ; down now, and not before,
         beq .yes
         lda count               ; or, between throws, already down
@@ -176,7 +234,176 @@ Wait    lda held
         jsr Tell
         lda #S_SHAKE
         jmp Go
+.still  lda count               ; before a question, for two minutes: the title, for the next person
+        ora frame
+        bne .r
+        inc idle
+        lda idle
+        cmp #28
+        bcc .r
+        jmp ToTitle
 .r      rts
+
+; The title. Its figure changes by itself, and left and right choose the words.
+        SUBROUTINE
+Title   lda held
+        cmp #$80
+        bne .no
+        jmp Again
+.no     jsr Whose
+        beq .same
+        jsr Named
+.same   lda clock
+        cmp #150
+        bcc .r
+        lda #0
+        sta clock
+Any     lda rnd                 ; any six lines
+        sta keep
+        ldx #5
+.line   lda #1
+        lsr keep
+        bcc .put
+        lda #3
+.put    sta style,x
+        sta lines,x             ; 1 and 3 are not lines, and Paint wants to know if they are solid
+        dex
+        bpl .line
+        ldx #5                  ; 8 and 7
+.eight  lda style,x
+        lsr
+        eor #1
+        clc
+        adc #7
+        sta lines,x
+        dex
+        bpl .eight
+        jmp Paint
+.r      rts
+Named   lda voice
+        clc
+        adc #SAY_WARM
+        jmp Tell
+
+; Whose: left and right change whose words they are. Not 0 if they did.
+        SUBROUTINE
+Whose   lda joyNew
+        and #$C0
+        beq .r
+        ldx voice
+        asl                     ; right is carry
+        bcs .right
+        dex
+        bpl .set
+        ldx #2
+        bne .set                ; always
+.right  inx
+        cpx #3
+        bcc .set
+        ldx #0
+.set    stx voice
+        lda #1
+.r      rts
+
+; Both: the same, while a figure is read. Its page is told again.
+        SUBROUTINE
+Both    jsr Whose
+        beq .r
+        lda told
+        bmi .r
+        jmp Tale
+.r      rts
+
+        SUBROUTINE
+Ended   jsr Fresh
+        bcc .no
+        jmp Again
+.no     lda joyNew
+        and #$10
+        beq .r
+        lda #1
+        sta nextroom
+.r      rts
+
+; Land: the landscape of figure fig. Fetch: the 48 lines at X and Y, in slice A.
+        SUBROUTINE
+LandOf  lda #0
+        jsr Head
+        ldx keep
+        lda ArtLo,x
+        ldy ArtHi,x
+        tax
+        lda #SL_SKY
+Fetch   sta artsl
+        stx artp
+        sty artp+1
+        lda #48
+        sta artln
+        rts
+Head    sta third               ; half A of figure fig, 0 the sky or 1 the ground: in keep, and its sprite
+        ldx fig
+        ldy Halves,x
+        cmp #0
+        bne .low
+        tya
+        and #7
+        bpl .got                ; always
+.low    tya
+        lsr
+        lsr
+        lsr
+.got    pha
+        tax
+        ldy third
+        beq .up
+        ldy GroundInk,x
+        lda GroundSize,x
+        jmp .put
+.up     ldy SkyInk,x
+        lda SkySize,x
+.put    tax
+        lda third
+        jsr ArtHead
+        pla
+        sta keep
+        rts
+ArtLo   .byte <$F000, <$F0D8, <$F1B0, <$F288, <$F360, <$F438, <$F510, <$F5E8
+ArtHi   .byte >$F000, >$F0D8, >$F1B0, >$F288, >$F360, >$F438, >$F510, >$F5E8
+
+; Art: two more lines of the landscape, if there are any.
+        SUBROUTINE
+Art     jsr .one
+.one    ldy artln
+        beq .r
+        dey
+        sty artln
+        jsr ArtLine
+        lda artp
+        clc
+        adc #9
+        sta artp
+        bcc .n
+        inc artp+1
+.n      lda artln
+        beq .done
+        cmp #24
+        bne .r
+        lda artsl
+        cmp #SL_SKY
+        bne .r                  ; the title goes straight on
+        lda #1
+        jsr Head
+        ldx keep
+        lda ArtLo,x
+        ldy ArtHi,x
+        sta artp
+        sty artp+1
+        lda #SL_GROUND
+        sta artsl
+.r      rts
+.done   lda #1
+        sta view
+        rts
 
         SUBROUTINE
 Shake   lda clock
@@ -236,6 +463,7 @@ Count   lda clock
         sbc faces+2
         ldx count
         sta lines,x
+        sta cast,x
         lsr                     ; odd is solid
         lda #1
         bcc .broken
@@ -260,6 +488,7 @@ Count   lda clock
         cmp #70                 ; time to read the last one
         bcc .no
         jsr Paint
+        jsr LandOf
         lda #S_READ
         jsr Go
         lda #PG_HALF
@@ -281,7 +510,8 @@ Fresh   lda clock
 .r      rts
 
         SUBROUTINE
-Read    jsr Fresh
+Read    jsr Both
+        jsr Fresh
         bcc .r
         lda page
         cmp #PG_NONE
@@ -312,7 +542,7 @@ Read    jsr Fresh
         jmp Go
 .none   lda #PG_NONE
         jmp Page
-.again  jmp Again
+.again  jmp End
 .r      rts
 
 ; Page: turn to page A of the first figure, with a small sound.
@@ -359,6 +589,8 @@ Page    sta page
         sta two+1
         lda #SL_SAY
         sta wslice
+        lda #$FF
+        sta told
         lda #4
         sta whalf
         rts
@@ -380,6 +612,7 @@ Turn    lda clock               ; solid opens and broken closes, by way of halfw
         cmp #60
         bcc .r
         jsr Paint
+        jsr LandOf              ; over the old one, from the top down
         lda #S_AFTER
         jsr Go
         sta page                ; A is 0
@@ -417,7 +650,8 @@ Turn    lda clock               ; solid opens and broken closes, by way of halfw
 .r      rts
 
         SUBROUTINE
-After   jsr Fresh
+After   jsr Both
+        jsr Fresh
         bcc .r
         lda page
         bne .again
@@ -427,7 +661,7 @@ After   jsr Fresh
         jsr Tick
         lda #2
         jmp Tale
-.again  jmp Again
+.again  jmp End
 .r      rts
 
 ; Which figure it is, and what is behind it: the upper three lines choose a sky and
@@ -478,6 +712,7 @@ Land    .byte $F0, $F2, $22     ; earth
         .byte $C0, $C2, $C4     ; wind
         .byte $80, $82, $84     ; heaven
         include "numbers.inc"
+        include "heads.inc"
 
 ; ------------------------------------------------------------------ what is seen
         SUBROUTINE
@@ -612,22 +847,6 @@ Bars    ldx #5
 Glow    .byte $1C, $1E, $0E, $0E, $0E, $1E, $1C, $1A
 
 ; ------------------------------------------------------------------ small things
-        SUBROUTINE
-Noise   sta loud                ; A how loud, X what kind, Y how high
-        stx AUDC0
-        sty AUDF0
-        rts
-        SUBROUTINE
-Sound   lda loud
-        beq .off
-        lda frame
-        and #1
-        bne .off
-        dec loud
-.off    lda loud
-        sta AUDV0
-        rts
-
         SUBROUTINE
 Stir    ldy #11                 ; eleven steps of a 32-bit shift register, ARCANON's
 .step   lsr rnd+3

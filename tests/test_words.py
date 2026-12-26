@@ -42,6 +42,6 @@ if os.path.exists(FONT):
     assert not bad
 else:
     print("no symbol font here: the shapes were not compared")
-pages = [p for f in figs for p in (f.now, f.to, *f.lines)]
-assert len(set(pages)) == 512 and all(W.cells(t) <= W.WIDTH and not set(t) - W.CHARS for p in pages for t in p)
+pages = [p for v in W.VOICES for f in W.figures(v) for p in (f.now, f.to, *f.lines)]
+assert len(set(pages)) == 1536 and all(W.cells(t) <= W.WIDTH and not set(t) - W.CHARS for p in pages for t in p)
 print(len(pages), "pages of words, all different, and all fit")

@@ -11,14 +11,14 @@ all: $(ROM)
 $(GEN)/font.inc: tools/font.py $(KIT)/tools/make_font.py
 	@mkdir -p $(GEN)
 	python3 tools/font.py $@
-$(GEN)/figures.inc: tools/data.py tools/words.py tools/coins.py tools/font.py words/figures.txt
+$(GEN)/figures.inc: tools/data.py tools/words.py tools/coins.py tools/font.py tools/art.py tools/scenes.py tools/qr.py $(wildcard words/*.txt)
 	@mkdir -p $(GEN)
 	python3 tools/words.py
 	python3 tools/data.py $(GEN)
 
 $(ROM): $(SRC) $(GEN)/font.inc $(GEN)/figures.inc
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/hexon.lst -sbuild/hexon.sym
-	@size=$$(wc -c < $@); if [ $$size -ne 65536 ]; then echo "FAIL: ROM is $$size bytes, not 65536"; exit 1; fi
+	@size=$$(wc -c < $@); if [ $$size -ne 131072 ]; then echo "FAIL: ROM is $$size bytes, not 131072"; exit 1; fi
 
 test: $(ROM)
 	python3 $(KIT)/tools/vendor.py --check .
@@ -26,13 +26,19 @@ test: $(ROM)
 	python3 tests/test_words.py
 	python3 tests/test_game.py
 
-# the copies people play
-download: $(ROM)
+# The web page's copies of the cartridge, its words and pictures, and its document
+# pages. Needs Pillow, Node, pandoc, Chrome and the studio's landing-kit beside this folder.
+site: $(ROM)
 	cp $(ROM) downloads/hexon.bin
 	cp $(ROM) site/hexon.bin
+	python3 tools/web_data.py site/report/data.js
+	python3 tools/site_art.py
+	node tests/test_report.mjs
+	node ../landing-kit/pages.mjs
+	node ../landing-kit/pages.mjs check
 
 clean:
 	rm -rf build
 
-.PHONY: all test download clean
+.PHONY: all test site clean
 .DELETE_ON_ERROR:

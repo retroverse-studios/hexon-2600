@@ -17,3 +17,13 @@ They are our own words for the sense of the old book. A web copy of Legge's tran
 Two lines of 24 small letters is not much room. 158 lines were too long the first time. An M and a W take the space of two letters.
 
 The first screen was a 4K cartridge. The words alone are 27K, so HEXON moved to the lab kit that the other three use, and the coins and bars were redrawn a little smaller to leave room for the words.
+
+**Landscapes, a title, three sets of words and a phone.** Michael asked what the I Ching is, why the lines change later, and how you know which ones. The answer went into the manual, because he will not be the only one to ask.
+
+He agreed to a landscape for each figure, a title screen and the code for a phone. He also asked if the words could be a setting: warmer, funnier or more serious. So there are three sets now. The first set had a few jokes in it. They came out, and it became the serious one. Two more sets of 512 were written, and left and right change the words of any page while you read it.
+
+The landscapes came out better than expected. Eight skies and eight grounds are drawn once each, and the console puts them together. Figure 35 is called The rising sun, and there it is over a field, without anybody planning it. The first try at flames looked like a city at night.
+
+When the lines change, the new landscape is painted over the old one from the top down. That is only because the console cannot copy it all at once, and it looks as if it were meant.
+
+The words take most of the cartridge, so it grew from 64K to 128K.

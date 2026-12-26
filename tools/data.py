@@ -4,7 +4,7 @@
 """
 import os, sys
 
-import coins, words as W
+import art, coins, qr, words as W
 from font import cells
 
 SAY = {                                 # what the screen says while the coins are thrown, two lines each
@@ -14,6 +14,10 @@ SAY = {                                 # what the screen says while the coins a
     "SEVEN": ("SEVEN: A SOLID LINE", ""),
     "EIGHT": ("EIGHT: A BROKEN LINE", ""),
     "NINE": ("NINE: A SOLID LINE,", "ABOUT TO CHANGE"),
+    "END": ("FIRE: ANOTHER QUESTION", "UP: SEND TO MY PHONE"),
+    "WARM": ("FIRE TO BEGIN", "< WARM WORDS >"),
+    "FUNNY": ("FIRE TO BEGIN", "< FUNNY WORDS >"),
+    "SERIOUS": ("FIRE TO BEGIN", "< SERIOUS WORDS >"),
     "NONE": ("NO LINE IS CHANGING.", "THAT IS ALL OF IT."),
     "TURN": ("THE LINES CHANGE.", ""),
 }
@@ -36,7 +40,7 @@ def halves():
 
 def main(out):
     head = "; Made by tools/data.py. Do not edit.\n"
-    figs = W.figures()
+    figs = [f for v in W.VOICES for f in W.figures(v)]
     with open(os.path.join(out, "figures.inc"), "w") as f:      # four figures to a slice, 432 bytes each
         f.write(head)
         for n, fig in enumerate(figs):
@@ -52,6 +56,8 @@ def main(out):
         at = {h: i for i, h in enumerate(W.HALVES)}
         f.write(head + "Numbers\n" + "".join("        .byte " + ",".join(str(at[f"{lo}{up}"]) for up in range(8)) + "\n" for lo in range(8)))
         f.write("Halves                          ; and back\n" + "".join("        .byte " + ",".join(str(int(h[0]) * 8 + int(h[1])) for h in W.HALVES[i:i + 16]) + "\n" for i in range(0, 64, 16)))
+    art.main(out)
+    qr.tables(out)
     coins.main(os.path.join(out, "coins.inc"))
 
 

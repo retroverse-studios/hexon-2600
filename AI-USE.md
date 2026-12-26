@@ -1,19 +1,19 @@
 # How AI was used
 
-HEXON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-26: a brief, an early build that plays from beginning to end, and a page to play it on.
+HEXON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-26: a brief, a cartridge that plays from beginning to end, a manual, and a page to play it on.
 
 ## What generative AI models did
 
 - **The brief.** Looked up the history, suggested the name and how it could work on the console, and wrote [`BRIEF.md`](BRIEF.md).
-- **The program.** Wrote the 6502 assembly in `src/`, with its random numbers taken from ARCANON, the lab kit it is built on, and the tests in `tests/`.
-- **The words.** Chose a name for each of the 64 figures and wrote the 512 short readings, from the sense of the old book. Those for figures 1 to 31 were written beside notes made from James Legge's translation of 1882. Those for 32 to 64 were written from what the model knows of the book, and have not been compared with it yet.
-- **The pictures and sounds.** Drew the coins, in `tools/coins.py`, chose the colours behind the figure, and made the rattle, the coins landing and the note for each line.
-- **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheets, from descriptions that a language model wrote.
-- **The documents.** Wrote the README, the journal and this page.
+- **The program.** Wrote the 6502 assembly in `src/`, with its random numbers and its QR code taken from ARCANON, the lab kit it is built on, and the tests in `tests/`.
+- **The words.** Chose a name for each of the 64 figures and wrote 512 short readings in each of three manners, warm, funny and serious. The serious ones keep closest to the old book. Those for figures 1 to 31 were written beside notes made from James Legge's translation of 1882. Those for 32 to 64 were written from what the model knows of the book, and have not been compared with it yet. The warm and funny ones were written from the serious ones.
+- **The pictures and sounds.** Drew the coins, in `tools/coins.py`, and the eight skies, eight grounds and title, in `tools/scenes.py`, chose the colours behind the figure, and made the rattle, the coins landing and the note for each line.
+- **The pages.** Wrote the words, the HTML, the styles and the scripts, the page that a phone opens among them. An image model painted the cabinet and the dust sheets, from descriptions that a language model wrote.
+- **The documents.** Wrote the manual, the README, the journal and this page. The history in the manual was checked against two Wikipedia pages.
 
 ## What I did
 
-I asked what could follow NUMERON, ASTRON and ARCANON, named the I Ching as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I threw the coins, said that it was fun, and that decided whether the words were worth writing.
+I asked what could follow NUMERON, ASTRON and ARCANON, named the I Ching as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I threw the coins, said that it was fun, and that decided whether the words were worth writing. I agreed to a landscape for each figure, a title screen and the code for a phone. I asked what the I Ching is and why its lines change, and wanted the answer in the manual. I also asked whether the words could be warmer, funnier or more serious, and that is why there are three sets.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
@@ -27,8 +27,9 @@ dasm, which builds the cartridge, and Stella, which plays it, were made by other
 - I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
 - `tests/test_fair.py` works out whether the 18 coins of a figure depend on each other, in 20,000 games with different waits between throws.
 - `tests/test_words.py` compares the shapes of the 64 figures with the ones in Unicode, and checks that every page of words fits.
-- `tests/test_game.py` plays 77 readings in an emulator, with the joystick. Every figure comes up, every page is compared with the words file, and every frame is 262 lines, which is what a television expects.
-- The page was opened by a program at four screen sizes. It threw a whole figure on each, with the mouse and with the keyboard, and looked for errors.
+- `tests/test_game.py` plays 72 readings in an emulator, with the joystick. Every figure comes up. Every page is compared with the words, in all three manners, and every landscape and QR code with what it should be. Every frame is 262 lines, which is what a television expects.
+- `tests/test_report.mjs` compares the page that a phone opens with the cartridge's words, for 3,000 readings.
+- Two code readers read the QR code from a picture of the screen. The pages were opened by a program at phone and desktop sizes, which played a whole reading and looked for errors.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/hexon-2600/issues) or send a pull request.
 

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your reading: HEXON for the Atari 2600</title>
+<meta name="description" content="An I Ching reading from the HEXON cartridge, with its figures and words. Write down your question, save it, print it, or keep a shelf of them in your browser.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="report/report.css">
+<script type="module" src="report/report.js"></script>
+</head>
+<body class="page-report" style="--light: #e8a13a; --dark: #3b0a0d">
+<nav class="bar">
+  <a class="brand" href="./">HEXON</a>
+  <a href="./#play">Play</a>
+  <a href="report.html" aria-current="page">Readings</a>
+  <a href="manual.html">Manual</a>
+  <a href="ai-use.html">How made</a>
+</nav>
+<main>
+<noscript><p class="notice">This page needs JavaScript to look up the reading.</p></noscript>
+<p id="notice" class="notice" role="status" hidden></p>
+
+<article id="report" hidden>
+  <h1 id="title" tabindex="-1"></h1>
+  <div id="parts"></div>
+  <form id="keep">
+    <label class="wide" for="asked">What did you ask?</label>
+    <input id="asked" maxlength="140" autocomplete="off" placeholder="Only if you want to write it down">
+    <button class="go" id="save">Save</button>
+    <button type="button" id="print">Print</button>
+    <label class="wide">The words <select id="voice"></select></label>
+    <p class="small wide">Your question is kept in this browser, on this device, and nowhere else.</p>
+  </form>
+</article>
+
+<section id="howto">
+  <h1>Your readings</h1>
+  <p>At the end of a reading on the cartridge, push up. It draws a code, and a phone’s camera opens it on this page.</p>
+</section>
+
+<section id="shelf">
+  <h2>Saved here</h2>
+  <p id="none">Nothing saved yet.</p>
+  <ul id="list"></ul>
+  <p class="small">If you clear the browser’s data they go too, so keep an archive.</p>
+  <p class="act"><button type="button" id="export">Save an archive</button> <button type="button" id="import">Load an archive</button></p>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</section>
+
+<section id="make">
+  <h2>Throw real coins</h2>
+  <p>Take any three coins. Throw all three, six times, and say here how they fell. The first throw is the bottom line.</p>
+  <form id="lay">
+    <div id="rows"></div>
+    <button class="go">Read them</button>
+  </form>
+  <p class="small">The words are the cartridge’s own. Your throws are in the part of the link after the #, which a browser does not send to the web site.</p>
+</section>
+</main>
+<footer>
+  <p>It is for fun. There is no scientific evidence that it tells you anything, and nothing here predicts anything.</p>
+  <p>HEXON is made by <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> with the help of generative AI models: <a href="ai-use.html">how</a>. </p>
+  <p>Not made or endorsed by Atari.</p>
+</footer>
+</body>
+</html>

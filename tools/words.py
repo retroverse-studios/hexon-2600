@@ -1,4 +1,4 @@
-"""What the figures say, from words/figures.txt.
+"""What the figures say, from words/: warm.txt, funny.txt and serious.txt, which has the names as well.
 
     python3 tools/words.py          checks that every line fits, and prints what does not
 
@@ -26,16 +26,31 @@ def cells(t):
 
 
 def two(t):
-    a = t.strip().split("/")
+    """`t` as two lines. Without a slash it is broken after a full stop or a
+    comma if it can be, and where the two are most alike."""
+    t = t.strip()
+    if "/" not in t and cells(t) > WIDTH:
+        cuts = [(max(cells(t[:i]), cells(t[i + 1:])), i) for i, c in enumerate(t) if c == " "]
+        i = min((c for c in cuts if c[0] <= WIDTH and t[c[1] - 1] in ".?!,"), default=min(cuts))[1]
+        t = t[:i] + "/" + t[i + 1:]
+    a = t.split("/")
     assert len(a) in (1, 2), t
     return tuple(a + [""] * (2 - len(a)))
 
 
-def figures():
-    rows = [r for r in open(os.path.join(HERE, "words", "figures.txt")).read().splitlines() if r and r[0] != "#"]
-    out = []
+VOICES = ["WARM", "FUNNY", "SERIOUS"]     # as the cartridge numbers them
+
+
+def rows_of(voice):
+    return [r for r in open(os.path.join(HERE, "words", voice.lower() + ".txt")).read().splitlines() if r and r[0] != "#"]
+
+
+def figures(voice="SERIOUS"):
+    names = [r.split("|") for r in rows_of("SERIOUS")[::2]]
+    rows, out = rows_of(voice), []
     for head, lines in zip(rows[::2], rows[1::2]):
-        n, name, chinese, now, to = head.split("|")
+        n, now, to = head.split("|")[0], *head.split("|")[-2:]
+        name, chinese = names[len(out)][1:3]
         lines = [two(x) for x in lines.split("|")]
         assert int(n) == len(out) + 1 and len(lines) == 6, (n, len(lines))
         out.append(Figure(int(n), name, chinese, two(now), two(to), lines))
@@ -45,12 +60,13 @@ def figures():
 
 if __name__ == "__main__":
     bad, seen, all_ = 0, {}, 0
-    for f in figures():
+    for f in [f for v in VOICES for f in figures(v)]:
         for where, pair in [("name", (f"{f.number}. {f.name}", f.chinese)), ("now", f.now), ("to", f.to)] + [(i + 1, p) for i, p in enumerate(f.lines)]:
             all_ += 1
             for t in pair:
                 if cells(t) > WIDTH or set(t) - CHARS:
                     bad += 1
                     print(f.number, where, cells(t), t, set(t) - CHARS or "")
-            seen.setdefault(pair, []).append((f.number, where))
-    print(all_, "pages,", bad, "lines too long;", "the same twice:", [v for v in seen.values() if len(v) > 1])
+            if where != "name":
+                seen.setdefault(pair, []).append((f.number, where))
+    print(all_, "pages,", bad, "lines too long;", "the same twice:", [v for v in seen.values() if len(v) > 1][:5])

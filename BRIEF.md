@@ -24,9 +24,12 @@ Think of a question. Throw three coins six times. Each throw makes a line, solid
 
 ## Built since, 2026-12-26
 
-- The words: a name, how things are, what they are turning into, and six lines for each figure, two lines of the screen each. 512 readings, in `words/figures.txt`.
-- It is a 64K cartridge now, on the lab kit. 19 of its 32 slices are used.
-- Next, *proposed*: a landscape for each figure where the coins fly, a title screen, the phone code, and the stalks. Compare the words of figures 32 to 64 with Legge.
+- The words: a name, how things are, what they are turning into, and six lines for each figure, two lines of the screen each. 512 readings, and three sets of them since Michael asked if they could be warmer, funnier or more serious: 1,536, in `words/`.
+- A landscape for each figure, where the coins fly: eight skies and eight grounds, in `tools/scenes.py`.
+- A title screen, where the words are chosen, and a manual that explains the book and the changing lines.
+- The phone. The link is seven digits: the six lines, and whose words.
+- It is a 128K cartridge now, on the lab kit. 56 of its 64 slices are used.
+- Next, *proposed*: the stalks, and box art. Compare the words of figures 32 to 64 with Legge.
 
 ## The big one, *proposed*
 

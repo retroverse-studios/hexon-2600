@@ -2,17 +2,24 @@
 ; read the figure they make, the lines that change, and what it turns into.
 ;
 ; Built on the lab kit (kit/KIT.md): a 3E cartridge of 2K ROM slices with 1K banks
-; of RAM. There is one room, in cast.inc. Its picture, the coins and the bars, is
-; drawn by a kernel of its own in the fixed slice, cart_fixed.inc, and the kit draws
-; the two lines of words under it. tools/data.py packs the words from words/figures.txt.
+; of RAM. The game is one room, cast.inc. Its picture, the coins or a landscape and
+; the bars, is drawn by a kernel of its own in the fixed slice, cart_fixed.inc, and
+; the kit draws the two lines of words under it. The QR code for a phone is the
+; other room, qr.inc. tools/data.py packs the words, and draws the landscapes.
 
         processor 6502
 
-SLICES          = 32            ; 64K. The last is the kit's fixed slice
+SLICES          = 64            ; 128K. The last is the kit's fixed slice
 SL_MENU         = 0             ; room 0: the coins and the figure
 SL_COINS        = 1             ; the coins' pictures
 SL_SAY          = 2             ; what the screen says while they are thrown
-SL_WORDS        = 3             ; to 18: the 64 figures, four to a slice
+SL_WORDS        = 3             ; to 50: the 64 figures, four to a slice, in warm, funny and serious words
+SL_SKY          = 51            ; the landscapes: eight skies,
+SL_GROUND       = 52            ; and eight grounds
+SL_QR           = 53            ; room 1: the QR code,
+SL_QRPATH       = 54            ; and where its squares are
+RAM_ART         = 1             ; the RAM bank a landscape is shown from,
+RAM_QR          = 2             ; and the QR code's
 
 KIT_SCANLINES   = 1             ; a picture that does not flicker
 KIT_NO_MULTIPLY = 1
@@ -42,12 +49,27 @@ ZPEND
         org SL_COINS * $800
         rorg $F000
         include "coins.inc"
+        include "title.inc"
 
         org SL_SAY * $800
         rorg $F000
         include "say.inc"
 
         include "figures.inc"   ; this sets its own slices
+
+        org SL_SKY * $800
+        rorg $F000
+        include "sky.inc"
+
+        org SL_GROUND * $800
+        rorg $F000
+        include "ground.inc"
+
+        include "qr.inc"
+
+        org SL_QRPATH * $800
+        rorg $F000
+        include "qr_path.inc"
 
         SUBROUTINE              ; the kit's local labels start afresh
         include "kit_fixed.inc"
