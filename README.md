@@ -38,6 +38,8 @@ We looked for one on the Atari 2600 and did not find any. If you know of one, pl
 
 ## The family
 
+There is a bigger HEXON for the web at [hexon.retroverse.studio](https://hexon.retroverse.studio/), and [its code](https://github.com/retroverse-studios/hexon) is open too.
+
 HEXON is one of the Fortune Machines, with [NUMERON](https://github.com/retroverse-studios/numeron-2600), [ASTRON](https://github.com/retroverse-studios/astron-2600) and [ARCANON](https://github.com/retroverse-studios/arcanon-2600), which can be played now. [ESPERON](https://github.com/retroverse-studios/esperon-2600), [RUNON](https://github.com/retroverse-studios/runon-2600), [SABLON](https://github.com/retroverse-studios/sablon-2600) and [BIORON](https://github.com/retroverse-studios/bioron-2600) are planned with it.
 
 ## The page

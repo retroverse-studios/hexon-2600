@@ -275,6 +275,8 @@ Michael checks the work by playing it, and does not review the code line by line
 
 The I Ching belongs to the people who wrote it, kept it and read it for all that time. Our words follow the sense of the old book. They are not a translation, but the serious ones have been compared with James Legge's. The methods behind the picture were worked out by the programmers of the Atari 2600 scene over many years.
 
+A bigger HEXON for the web, with ink landscapes and yarrow stalks, is at [hexon.retroverse.studio](https://hexon.retroverse.studio/).
+
 HEXON is one of [the Fortune Machines](https://fortune.retroverse.studio/), with [NUMERON](https://numeron-2600.retroverse.studio/), [ASTRON](https://astron-2600.retroverse.studio/) and [ARCANON](https://arcanon-2600.retroverse.studio/). More of our 2600 work is at [2600.retroverse.studio](https://2600.retroverse.studio/) and [worlds.retroverse.studio](https://worlds.retroverse.studio/), and the book [*Design the Game, Direct the AI*](https://michael-borck.github.io/design-the-game-direct-ai/) says how we work.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/hexon-2600/issues) or send a pull request.

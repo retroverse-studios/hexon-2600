@@ -58,6 +58,7 @@ function draw() {
   } else parts.push(el("p", "No line is changing. That is all of it.", { className: "none" }));
   $("parts").replaceChildren(...parts);
   $("voice").value = parse(r.code).voice;
+  $("big").href = "https://hexon.retroverse.studio/#" + r.code;
 }
 voices.forEach((n, k) => $("voice").append(el("option", n, { value: k })));
 $("voice").onchange = (e) => {              // the same coins, in other words: the link changes with it
