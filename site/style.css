@@ -100,6 +100,8 @@ footer p { max-width: 46rem; }
   .doc-wrap.has-toc { grid-template-columns: minmax(0, 1fr); }
   .toc { position: static; max-height: none; }
 }
+#private p + p, .phone p + p { margin-top: 0.9rem; }
+#private h2, .phone h2 { margin-bottom: 0.6rem; }
 @media print {
   :root { color-scheme: light; --ink: #1c1208; --soft: #5a4a38; }
   body { background: #fff; color: var(--ink); font-size: 11pt; }

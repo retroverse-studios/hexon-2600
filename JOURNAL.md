@@ -33,3 +33,5 @@ The words take most of the cartridge, so it grew from 64K to 128K.
 **Credits.** Michael asked if the text and the earlier programs were acknowledged. Only in part, so the README, the manual and the front page name them now. The search turned up a program for the Apple in a 1983 magazine article by Michael Crichton.
 
 **On to the big one (2026-12-26).** Michael wanted people to be able to stay with the Atari reading or take the same one to the full version. The reading page has a button for it now, See the full reading, and nothing has to be typed twice. HEXON already had a plain link for this, and it is a button now, as on the other three.
+
+**Privacy first (2026-12-27).** Michael asked for this to be said clearly: private, and share it if you want to. The reading page, the front page and the manual now say that no server gets the reading, and why. The reading page has a button to copy the link.

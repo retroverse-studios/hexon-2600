@@ -73,7 +73,9 @@ The serious words stay closest to the book's own pictures: the tiger's tail, the
 
 At the end, push up. The console works out a QR code and draws it. Point a phone's camera at the screen and open the link. The whole reading is there on one page, with its landscapes. You can write down what you asked, change the words, save it or print it.
 
-The code holds nothing but the web address, your six lines and which words you had. Those come after a # in the link, and a browser does not send that part to the web site. Your question and your saved readings stay in the browser on that phone.
+The code holds nothing but the web address, your six lines and which words you had. Those come after a # in the link, and a browser does not send that part to the web site. Your question and your saved readings stay in the browser on that phone. If you want to share it, send somebody the link. Whoever has it can see the six lines in it.
+
+The page has a button, See the full reading, that opens the same reading in the bigger HEXON. It goes there in the same private way.
 
 If the camera will not take it, stand back a little, and turn the brightness of the television down. Fire goes back to the reading.
 

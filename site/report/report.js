@@ -58,6 +58,8 @@ function draw() {
   } else parts.push(el("p", "No line is changing. That is all of it.", { className: "none" }));
   $("parts").replaceChildren(...parts);
   $("voice").value = parse(r.code).voice;
+  $("sharing").hidden = $("copying").hidden = false;
+  $("copied").textContent = "";
   $("big").href = "https://hexon.retroverse.studio/#" + r.code;
 }
 voices.forEach((n, k) => $("voice").append(el("option", n, { value: k })));
@@ -154,3 +156,10 @@ addEventListener("hashchange", fromLink);
 addEventListener("popstate", fromLink);
 fromLink();
 stock();
+
+$("copy").addEventListener("click", () => {
+  const link = location.origin + location.pathname + new URL($("big").href).hash;
+  const say = (t) => { $("copied").textContent = t; };
+  if (!navigator.clipboard) return say("Copy the address at the top of the browser.");
+  navigator.clipboard.writeText(link).then(() => say("Copied."), () => say("Copy the address at the top of the browser."));
+});
