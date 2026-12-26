@@ -48,8 +48,9 @@ label select { width: auto; max-width: 100%; margin-left: 0.4rem; }
   #keep { grid-template-columns: 1fr 1fr; }
   #keep input { grid-column: 1 / -1; }
 }
+.full { margin:1.6rem 0 .5rem; }
 @media print {
-  .notice, #keep, #shelf, #make { display: none; }
+  .notice, .full, .full + .small, #keep, #shelf, #make { display: none; }
   .figure { grid-template-columns: 80mm minmax(0, 1fr); }
   .page-report main { padding: 0; }
   .over { color: #8a1c12; }

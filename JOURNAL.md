@@ -31,3 +31,5 @@ The words take most of the cartridge, so it grew from 64K to 128K.
 **The second half, checked.** Michael found a full copy of Legge's translation of 1882. The serious words for figures 32 to 64 had been written without one, so each line was put beside his. Three changed. The most useful one was in figure 63, where Legge has rags kept ready for a leaking boat. Ours had fine clothes turning to rags, which is how a later and better known translation tells it, and that one may still be in copyright. The other two are a gourd that was a melon, and a heart that now glows.
 
 **Credits.** Michael asked if the text and the earlier programs were acknowledged. Only in part, so the README, the manual and the front page name them now. The search turned up a program for the Apple in a 1983 magazine article by Michael Crichton.
+
+**On to the big one (2026-12-26).** Michael wanted people to be able to stay with the Atari reading or take the same one to the full version. The reading page has a button for it now, See the full reading, and nothing has to be typed twice. HEXON already had a plain link for this, and it is a button now, as on the other three.
