@@ -1,7 +1,7 @@
 // The cartridge, in the page. The button under a finger or a mouse presses the emulator's Space.
 const $ = (id) => document.getElementById(id);
 const screen = $('screen'), power = $('power'), fire = $('fire'), sound = $('sound'), note = $('status');
-const player = window.TwoVoicesPlayer && window.TwoVoicesPlayer.mount({ canvas: $('tv'), rom: 'hexon.bin', worker: 'player/worker.js', keys: screen });
+const player = window.AstronPlayer && window.AstronPlayer.mount({ canvas: $('tv'), rom: 'hexon.bin', worker: 'player/worker.js', keys: screen });
 if (!player) { power.disabled = true; note.textContent = 'The player did not load. Reload the page to try again.'; }
 let on = true;
 power.onclick = async () => {

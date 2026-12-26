@@ -1,0 +1,53 @@
+; HEXON for the Atari 2600: think of a question, throw three coins six times, and
+; read the figure they make, the lines that change, and what it turns into.
+;
+; Built on the lab kit (kit/KIT.md): a 3E cartridge of 2K ROM slices with 1K banks
+; of RAM. There is one room, in cast.inc. Its picture, the coins and the bars, is
+; drawn by a kernel of its own in the fixed slice, cart_fixed.inc, and the kit draws
+; the two lines of words under it. tools/data.py packs the words from words/figures.txt.
+
+        processor 6502
+
+SLICES          = 32            ; 64K. The last is the kit's fixed slice
+SL_MENU         = 0             ; room 0: the coins and the figure
+SL_COINS        = 1             ; the coins' pictures
+SL_SAY          = 2             ; what the screen says while they are thrown
+SL_WORDS        = 3             ; to 18: the 64 figures, four to a slice
+
+KIT_SCANLINES   = 1             ; a picture that does not flicker
+KIT_NO_MULTIPLY = 1
+KIT_NO_MULSA    = 1
+KIT_NO_CELLS    = 1
+KIT_NO_DOTS     = 1
+KIT_NO_HELP     = 1
+KIT_KEEP_SELECT = 1
+
+        include "kit_defs.inc"
+
+        org ROOMZP
+        include "game_zp.inc"
+ZPEND
+        IF ZPEND > $F4
+            ECHO "the variables leave under 12 bytes for the stack"
+            ERR
+        ENDIF
+
+        seg code
+
+        org SL_MENU * $800
+        rorg $F000
+        include "cast.inc"
+        ECHO "slice 0, the game:", [$F800 - *]d, "bytes free"
+
+        org SL_COINS * $800
+        rorg $F000
+        include "coins.inc"
+
+        org SL_SAY * $800
+        rorg $F000
+        include "say.inc"
+
+        include "figures.inc"   ; this sets its own slices
+
+        SUBROUTINE              ; the kit's local labels start afresh
+        include "kit_fixed.inc"

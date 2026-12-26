@@ -22,6 +22,12 @@ Think of a question. Throw three coins six times. Each throw makes a line, solid
 - **The phone.** The link is six digits, each from 6 to 9.
 - Size: a guess of 32K to 64K, not measured.
 
+## Built since, 2026-12-26
+
+- The words: a name, how things are, what they are turning into, and six lines for each figure, two lines of the screen each. 512 readings, in `words/figures.txt`.
+- It is a 64K cartridge now, on the lab kit. 19 of its 32 slices are used.
+- Next, *proposed*: a landscape for each figure where the coins fly, a title screen, the phone code, and the stalks. Compare the words of figures 32 to 64 with Legge.
+
 ## The big one, *proposed*
 
 A painting for each of the 64, in the way of ink on paper. A page for each figure with its name in Chinese, its two halves and what each line says. Enter coins you threw yourself. The stalks done slowly, all eighteen divisions, for somebody with ten minutes.
@@ -35,7 +41,7 @@ A painting for each of the 64, in the way of ink on paper. A page for each figur
 
 ## First step
 
-**Built, 2026-12-26.**
+**Built, 2026-12-26.** Michael found it fun, so the words were next.
 
 One screen: throw the coins, build the figure, watch it change. No words yet. If that is good to do ten times, the rest is worth making.
 

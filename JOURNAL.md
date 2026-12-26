@@ -9,3 +9,11 @@
 Two mistakes on the way. The frame in which the coins leave the hand stirred the random numbers four times, which took too long, and the picture jumped. One stir has bits enough for all three coins. And a timer set to end close to the end of a line sometimes ended after it, so a frame was a line short or long now and then. It was moved to the middle of a line.
 
 **A page.** Made the same day, from the painting of its cabinet in the arcade. The coins can be thrown in it, with a button for a thumb or a mouse and Space on a keyboard.
+
+**The words.** Michael threw the coins on the page and said it was fun, so the 64 figures got their names and readings the same day. The figure and its colours stay on the screen, and the words come under it, a page at a time. The line being read about glows and the others go dim.
+
+They are our own words for the sense of the old book. A web copy of Legge's translation had figures 1 to 31 and no more, and two other sites do not allow programs to read them, so 32 to 64 still have to be compared with the book. A few first tries made fun of the book and not of the reader, and were taken out. So were those that said what will happen.
+
+Two lines of 24 small letters is not much room. 158 lines were too long the first time. An M and a W take the space of two letters.
+
+The first screen was a 4K cartridge. The words alone are 27K, so HEXON moved to the lab kit that the other three use, and the coins and bars were redrawn a little smaller to leave room for the words.
