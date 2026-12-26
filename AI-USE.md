@@ -19,7 +19,7 @@ I have followed the Atari 2600 scene for years and I am not an expert on this ma
 
 ## What AI did not make
 
-dasm, which builds the cartridge, and Stella, which plays it, were made by other people. So was [6502.ts](https://github.com/6502ts/6502.ts), by Christian Speckner and contributors, the emulator in the page. The fonts are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral. James Legge's translation of 1882 is out of copyright, and Wikisource has part of it. The I Ching is thousands of years old and the work of many hands. The three coins and the yarrow stalks are old ways of asking it. Atar-I Ching, in Antic magazine in August 1989, did it on the Atari home computers. The brief lists where the facts came from.
+dasm, which builds the cartridge, and Stella, which plays it, were made by other people. So was [6502.ts](https://github.com/6502ts/6502.ts), by Christian Speckner and contributors, the emulator in the page. The fonts are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral. James Legge's translation of 1882 is out of copyright, and Wikisource has part of it. The I Ching is thousands of years old and the work of many hands. The three coins and the yarrow stalks are old ways of asking it. Other people wrote I Ching programs long before this one, and [the manual](MANUAL.md#earlier-work) lists the ones we found. The brief lists where the facts came from.
 
 ## How the work is checked
 

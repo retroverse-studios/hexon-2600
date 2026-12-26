@@ -21,6 +21,21 @@ The coin with four marks round its hole is heads and counts 3. The one with two 
 
 The coins are fair. The I Ching is a very old Chinese book that people still use, and its meaning belongs to that tradition. It is for fun: there is no scientific evidence that it tells anybody anything, and nothing here predicts anything.
 
+## Where the words come from
+
+The I Ching is thousands of years old and the work of many hands. Our words are new and short, and they are not a translation. The serious ones were compared with James Legge's English one, *The Yî King*, volume 16 of *The Sacred Books of the East*, Oxford, 1882. It is out of copyright, and you can [read it at the Internet Archive](https://archive.org/details/sacredbooksofchi16conf).
+
+## Earlier work
+
+HEXON has none of these programs' code, words or pictures. They came first.
+
+- **ching**, the Unix program that comes with [NetBSD](https://man.netbsd.org/ching.6). It takes your question into account when it throws the coins.
+- **A program for the Apple** in ["Predicting the future"](https://www.atarimagazines.com/creative/v9n3/188_Predicting_the_future.php), by Michael Crichton, in *Creative Computing*, March 1983. It took your own coins or threw for you.
+- [**I Ching**](https://timexsinclair.com/computer_media/i-ching/index.html) for the Timex Sinclair 2068, by Thomas Simon, 1980s.
+- [**Atar-I Ching**](https://www.atarimagazines.com/v8n4/atariching.php) for the Atari home computers, by Patrick Harvey, in *Antic*, August 1989.
+
+We looked for one on the Atari 2600 and did not find any. If you know of one, please tell us and we will add it.
+
 ## The family
 
 HEXON is one of the Fortune Machines, with [NUMERON](https://github.com/retroverse-studios/numeron-2600), [ASTRON](https://github.com/retroverse-studios/astron-2600) and [ARCANON](https://github.com/retroverse-studios/arcanon-2600), which can be played now. [ESPERON](https://github.com/retroverse-studios/esperon-2600), [RUNON](https://github.com/retroverse-studios/runon-2600), [SABLON](https://github.com/retroverse-studios/sablon-2600) and [BIORON](https://github.com/retroverse-studios/bioron-2600) are planned with it.

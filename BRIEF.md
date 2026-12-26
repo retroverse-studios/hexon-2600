@@ -39,7 +39,7 @@ A painting for each of the 64, in the way of ink on paper. A page for each figur
 
 - James Legge's translation of 1882 is out of copyright and good for checking. The well-known Wilhelm and Baynes one is probably still in copyright: do not copy from it.
 - Names of the figures differ between translators. Give the number and the Chinese name beside ours.
-- A BASIC program, Atar-I Ching, was in Antic magazine in August 1989, for the Atari home computers. Credit it as earlier work. No 2600 version turned up in one search; look on AtariAge too.
+- A BASIC program, Atar-I Ching, was in Antic magazine in August 1989, for the Atari home computers. Credit it as earlier work. No 2600 version turned up in two searches; look on AtariAge too. The README lists the other early programs.
 - A quick search found no I Ching program called Hexon. There is a Hexora. In biology a hexon is part of a virus's shell.
 
 ## First step
