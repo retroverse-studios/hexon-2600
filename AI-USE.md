@@ -1,10 +1,12 @@
 # How AI was used
 
-HEXON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-26: a brief, and no cartridge yet.
+HEXON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-26: a brief, and a first screen with no words.
 
 ## What generative AI models did
 
 - **The brief.** Looked up the history, suggested the name and how it could work on the console, and wrote [`BRIEF.md`](BRIEF.md).
+- **The program.** Wrote the 6502 assembly in `src/`, with its random numbers taken from ARCANON, and the test in `tests/`.
+- **The pictures and sounds.** Drew the coins, in `tools/coins.py`, chose the colours behind the figure, and made the rattle, the coins landing and the note for each line.
 - **The documents.** Wrote the README, the journal and this page.
 
 ## What I did
@@ -15,12 +17,14 @@ I have followed the Atari 2600 scene for years and I am not an expert on this ma
 
 ## What AI did not make
 
-The I Ching is thousands of years old and the work of many hands. The three coins and the yarrow stalks are old ways of asking it. Atar-I Ching, in Antic magazine in August 1989, did it on the Atari home computers. The brief lists where the facts came from.
+dasm, which builds the cartridge, and Stella, which plays it, were made by other people. The I Ching is thousands of years old and the work of many hands. The three coins and the yarrow stalks are old ways of asking it. Atar-I Ching, in Antic magazine in August 1989, did it on the Atari home computers. The brief lists where the facts came from.
 
 ## How the work is checked
 
-- There is no cartridge yet, so there is nothing to play. When there is, I will play it in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. I plan to try it on an UnoCart and a Wi-Fi cartridge too.
-- I check the work by playing it. I do not review the code line by line; automated checks will do that job, and this page will describe them.
+- I play each of these games in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. This one is at the start. I plan to try it on an UnoCart and a Wi-Fi cartridge too.
+- I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
+- `tests/test_fair.py` works out whether the 18 coins of a figure depend on each other, in 20,000 games with different waits between throws.
+- Twelve whole games with different waits were played by a program in an emulator. The lines that should change did, the others stayed, and every frame was 262 lines, which is what a television expects.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/hexon-2600/issues) or send a pull request.
 

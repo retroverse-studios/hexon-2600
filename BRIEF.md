@@ -35,6 +35,8 @@ A painting for each of the 64, in the way of ink on paper. A page for each figur
 
 ## First step
 
+**Built, 2026-12-26.**
+
 One screen: throw the coins, build the figure, watch it change. No words yet. If that is good to do ten times, the rest is worth making.
 
 ## Where the facts came from
