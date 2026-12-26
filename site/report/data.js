@@ -1939,7 +1939,7 @@ export default {
 "There is a fish in the bag. Not for the guests.",
 "Sore, and hard to walk. Know it, and no harm.",
 "No fish in the bag. You were too grand to ask.",
-"A melon under leaves. Let it fall in time.",
+"A gourd under a tree. It falls in its time.",
 "Horns first. A little shame, no blame."
 ],
 [
@@ -2017,7 +2017,7 @@ export default {
 "It is going quiet. Let it.",
 "Still toes. Stop before you start.",
 "Still legs. You cannot stop the one ahead.",
-"Still hips, stiff back. The heart smokes.",
+"Still hips, stiff back. The heart glows.",
 "Still all over. No blame.",
 "Still jaw. Your words come in order.",
 "Deep and kind stillness. The best of it."
@@ -2128,7 +2128,7 @@ export default {
 "Brake the wheels. Only a wet tail.",
 "A lost curtain. Do not chase. In 7 days...",
 "A long, hard three years. Send good people.",
-"Fine clothes turn to rags. Watch all day.",
+"Keep rags for the leak. Watch all day.",
 "A small honest gift beats a whole ox.",
 "Head under water. Do not look back."
 ],

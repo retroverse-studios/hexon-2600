@@ -258,7 +258,7 @@ HEXON is made by RetroVerse Studios with the help of generative AI models, under
 
 Michael checks the work by playing it, and does not review the code line by line. Automated checks do that job: they play all 64 figures, and compare every page of words and every landscape with what they should be.
 
-The I Ching belongs to the people who wrote it, kept it and read it for all that time. Our words follow the sense of the old book. They are not a translation, and those for figures 32 to 64 have not yet been compared with one. The methods behind the picture were worked out by the programmers of the Atari 2600 scene over many years.
+The I Ching belongs to the people who wrote it, kept it and read it for all that time. Our words follow the sense of the old book. They are not a translation, but the serious ones have been compared with James Legge's. The methods behind the picture were worked out by the programmers of the Atari 2600 scene over many years.
 
 HEXON is one of [the Fortune Machines](https://fortune.retroverse.studio/), with [NUMERON](https://numeron-2600.retroverse.studio/), [ASTRON](https://astron-2600.retroverse.studio/) and [ARCANON](https://arcanon-2600.retroverse.studio/). More of our 2600 work is at [2600.retroverse.studio](https://2600.retroverse.studio/) and [worlds.retroverse.studio](https://worlds.retroverse.studio/), and the book [*Design the Game, Direct the AI*](https://michael-borck.github.io/design-the-game-direct-ai/) says how we work.
 

@@ -29,7 +29,7 @@ Think of a question. Throw three coins six times. Each throw makes a line, solid
 - A title screen, where the words are chosen, and a manual that explains the book and the changing lines.
 - The phone. The link is seven digits: the six lines, and whose words.
 - It is a 128K cartridge now, on the lab kit. 56 of its 64 slices are used.
-- Next, *proposed*: the stalks, and box art. Compare the words of figures 32 to 64 with Legge.
+- Next, *proposed*: the stalks, and box art. The words of figures 32 to 64 have been compared with Legge, and three lines changed.
 
 ## The big one, *proposed*
 

@@ -27,3 +27,5 @@ The landscapes came out better than expected. Eight skies and eight grounds are 
 When the lines change, the new landscape is painted over the old one from the top down. That is only because the console cannot copy it all at once, and it looks as if it were meant.
 
 The words take most of the cartridge, so it grew from 64K to 128K.
+
+**The second half, checked.** Michael found a full copy of Legge's translation of 1882. The serious words for figures 32 to 64 had been written without one, so each line was put beside his. Three changed. The most useful one was in figure 63, where Legge has rags kept ready for a leaking boat. Ours had fine clothes turning to rags, which is how a later and better known translation tells it, and that one may still be in copyright. The other two are a gourd that was a melon, and a heart that now glows.
