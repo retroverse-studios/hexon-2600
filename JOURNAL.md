@@ -7,3 +7,5 @@
 **The first screen.** Built the same day, in 4K. Hold fire to shake, let go to throw, and a bar is laid. Michael had liked colour in rows from the start of this series, so when the sixth line is down the sky and ground behind the figure take colours from its two halves.
 
 Two mistakes on the way. The frame in which the coins leave the hand stirred the random numbers four times, which took too long, and the picture jumped. One stir has bits enough for all three coins. And a timer set to end close to the end of a line sometimes ended after it, so a frame was a line short or long now and then. It was moved to the middle of a line.
+
+**A page.** Made the same day, from the painting of its cabinet in the arcade. The coins can be thrown in it, with a button for a thumb or a mouse and Space on a keyboard.

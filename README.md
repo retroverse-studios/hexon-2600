@@ -2,6 +2,8 @@
 
 An I Ching toy for the Atari 2600. Think of a question and throw three coins, six times. Each throw makes a line, and six lines make one of 64 figures. Some lines change, and turn it into another.
 
+**[Throw the coins in your browser](https://hexon-2600.retroverse.studio/)**
+
 **Status, 2026-12-26:** the first screen plays. You can throw the coins, build a figure and watch it change. There are no words yet. The [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
 
 ## Try it
@@ -21,6 +23,10 @@ The coins will be fair. The I Ching is a very old Chinese book that people still
 ## The family
 
 HEXON is one of the Fortune Machines, with [NUMERON](https://github.com/retroverse-studios/numeron-2600), [ASTRON](https://github.com/retroverse-studios/astron-2600) and [ARCANON](https://github.com/retroverse-studios/arcanon-2600), which can be played now. [ESPERON](https://github.com/retroverse-studios/esperon-2600), [RUNON](https://github.com/retroverse-studios/runon-2600), [SABLON](https://github.com/retroverse-studios/sablon-2600) and [BIORON](https://github.com/retroverse-studios/bioron-2600) are planned with it.
+
+## The page
+
+`site/` is the page. It is written by `tools/soon.py` in [fortune-machines](https://github.com/retroverse-studios/fortune-machines), so change it there. `site/player/` is the emulator, built for [Two Voices](https://github.com/retroverse-studios/two-voices). After `make download`, copy `downloads/hexon.bin` into `site/`.
 
 ## Who made this, and how
 
