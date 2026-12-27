@@ -9,6 +9,7 @@ HEXON is made with the help of generative AI models. This page says what they di
 - **The words.** Chose a name for each of the 64 figures and wrote 512 short readings in each of three manners, warm, funny and serious. The serious ones keep closest to the old book. Those for figures 1 to 31 were written beside notes made from James Legge's translation of 1882. Those for 32 to 64 were written from what the model knows of the book, and then compared line by line with a full copy of Legge that I supplied. Three lines were changed. The warm and funny ones were written from the serious ones.
 - **The pictures and sounds.** Drew the coins, in `tools/coins.py`, and the eight skies, eight grounds and title, in `tools/scenes.py`, chose the colours behind the figure, and made the rattle, the coins landing and the note for each line.
 - **The pages.** Wrote the words, the HTML, the styles and the scripts, the page that a phone opens among them. An image model painted the cabinet and the dust sheets, from descriptions that a language model wrote.
+- **The box, the labels and the trailer.** An image model painted the dragon on the box and the three scenes in the trailer. [The art page](art/README.md) has the words it was given. A program sets all the lettering. The trailer's music and voice come from generative AI models too, and its game footage is recorded from the cartridge.
 - **The documents.** Wrote the manual, the README, the journal and this page. The history in the manual was checked against two Wikipedia pages.
 
 ## What I did

@@ -35,3 +35,8 @@ The words take most of the cartridge, so it grew from 64K to 128K.
 **On to the big one (2026-12-26).** Michael wanted people to be able to stay with the Atari reading or take the same one to the full version. The reading page has a button for it now, See the full reading, and nothing has to be typed twice. HEXON already had a plain link for this, and it is a button now, as on the other three.
 
 **Privacy first (2026-12-27).** Michael asked for this to be said clearly: private, and share it if you want to. The reading page, the front page and the manual now say that no server gets the reading, and why. The reading page has a button to copy the link.
+
+**A box and labels, 2026-12-27.** Michael asked for box art, a label and a trailer, as the other three machines have. The first idea for the box was three coins in the air. The image model made them into red plates, cannonballs and a pile of change. Then it was asked for a dragon, because the book's first figure is about one, and the dragons were good. Twelve were painted. Several had a claw or a second head at the end of the tail. The one on the box has not.
+
+- ARCANON's box has a column of cards down the side. This one has a figure, the last of the 64, in the colours of the cartridge's own screen.
+- The trailer's three lines are three landscapes: thunder under a mountain, fire above a lake, and a dragon in heaven. All three turn up on the cartridge, and one becomes the next.

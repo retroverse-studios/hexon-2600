@@ -5,6 +5,7 @@
       "description": "The manual for HEXON, an I Ching toy for the Atari 2600: how to throw the coins, what the I Ching is, which lines change and why, and all 64 figures." },
     { "from": "AI-USE.md", "to": "ai-use.html" },
     { "from": "JOURNAL.md", "to": "journal.html" },
-    { "from": "BRIEF.md", "to": "brief.html" }
+    { "from": "BRIEF.md", "to": "brief.html" },
+    { "from": "art/README.md", "to": "art.html" }
   ]
 }
