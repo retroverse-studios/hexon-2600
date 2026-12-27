@@ -40,3 +40,5 @@ The words take most of the cartridge, so it grew from 64K to 128K.
 
 - ARCANON's box has a column of cards down the side. This one has a figure, the last of the 64, in the colours of the cartridge's own screen.
 - The trailer's three lines are three landscapes: thunder under a mountain, fire above a lake, and a dragon in heaven. All three turn up on the cartridge, and one becomes the next.
+
+**A booklet, 2026-12-27.** Michael asked if the landscapes and their meanings could be a book to download. The cartridge shows one figure at a time, and somebody could play for a year and miss a few. The booklet has a page for each, with its landscape, its six lines on the right colours, and all three sets of words side by side. That is the first place where you can see the three together. It also has a chart for finding a figure from its two halves, so it works with coins and no Atari at all. It is made from the cartridge's own files, so it cannot disagree with it.

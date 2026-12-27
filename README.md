@@ -4,7 +4,7 @@ An I Ching toy for the Atari 2600. Think of a question and throw three coins, si
 
 **[Throw the coins in your browser](https://hexon-2600.retroverse.studio/)**
 
-**Status, 2026-12-26:** it plays from the title screen to the last word, with a landscape for each of the 64 figures, three sets of words, and a QR code that takes the reading to a phone. There are a [box and labels to print, and a trailer](https://hexon-2600.retroverse.studio/). The [manual](MANUAL.md) explains it all, the [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
+**Status, 2026-12-26:** it plays from the title screen to the last word, with a landscape for each of the 64 figures, three sets of words, and a QR code that takes the reading to a phone. There are a [box, a booklet and labels to print, and a trailer](https://hexon-2600.retroverse.studio/). The [booklet](https://hexon-2600.retroverse.studio/print/hexon-booklet.pdf) has all 64 landscapes and all the words. `tools/booklet.py` makes it from the cartridge's own files. The [manual](MANUAL.md) explains it all, the [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
 
 ## Try it
 

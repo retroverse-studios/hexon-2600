@@ -150,6 +150,8 @@ Any three coins will do. Decide which side is heads, throw all three, and write 
 
 The older way uses 50 stalks of yarrow and takes a good deal longer. It has different odds. A solid line changes three times in sixteen that way, and a broken one only once in sixteen. The coins came into use more than a thousand years later, and treat both the same. HEXON has the coins.
 
+There is [a booklet to print](https://hexon-2600.retroverse.studio/print/hexon-booklet.pdf) with all 64 figures, their landscapes and everything the cartridge says about them.
+
 ## The 64 figures
 
 The names in English are ours. Other books have others.
