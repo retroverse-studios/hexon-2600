@@ -52,4 +52,4 @@ HEXON is made with the help of generative AI models, under the direction of Mich
 
 ## Licence
 
-MIT. See [`LICENSE`](LICENSE).
+The code and the cartridge are under the MIT licence ([`LICENSE`](LICENSE)). The manual, the booklet, the readings, the pictures and the documents are under CC BY-NC-SA 4.0 ([`LICENSE-DOCS`](LICENSE-DOCS)).
