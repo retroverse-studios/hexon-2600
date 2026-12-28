@@ -128,24 +128,93 @@ CaGive  sta WSYNC
         sta CTRLPF              ; 58
         sta WSYNC
         sta HMOVE               ; 3
-        ldx voice               ; 6: each voice has its own colour
-        lda SayCol,x            ; 10
-        sta COLUP0              ; 13
-        sta COLUP1              ; 16
-        jsr Return              ; 28
-        sta HMCLR               ; 31
-        jmp HiTail
+        jsr Return              ; 15
+        jsr Return              ; 27
+        sta HMCLR               ; 30
+; falls through
+; The two lines of words, each in a colour of its own, from ink. It is the kit's own loop, without the cursor,
+; and ESPERON's. Between the two is a blank row, and the colour changes there.
+        lda #RAM_PIC
+        sta $3E
+        ldx #2
+        stx keep
+        ldy #15
+        sta WSYNC
+.band   lda #0                  ; the row above may have ended in letters
+        sta GRP0
+        sta GRP1
+        dey
+        dec keep
+        bmi .out
+        ldx keep
+        lda ink,x
+        sta COLUP0
+        sta COLUP1
+        lda BandEnd,x
+        sta third
+        sta WSYNC
+        sta WSYNC
+.row    lda COL0,y              ; 4
+        sta GRP0                ; 7
+        lda COL2,y              ; 11
+        sta GRP1                ; 14
+        ldx COL8,y              ; 18
+        jsr Return              ; 30
+        bit third               ; 33
+        lda COL4,y              ; 37
+        sta GRP0                ; 40
+        lda COL6,y              ; 44
+        sta GRP1                ; 47
+        stx GRP0                ; 50
+        lda COL10,y             ; 54
+        sta GRP1                ; 57
+        lda #$80                ; 59
+        sta HMP0                ; 62
+        sta HMP1                ; 65
+        sta WSYNC
+        sta HMOVE               ; 3
+        lda COL1,y              ; 7
+        sta GRP0                ; 10
+        lda COL3,y              ; 14
+        sta GRP1                ; 17
+        ldx COL9,y              ; 21
+        nop                     ; 23
+        nop                     ; 25
+        lda #0                  ; 27
+        sta HMP0                ; 30
+        sta HMP1                ; 33
+        bit third               ; 36
+        lda COL5,y              ; 40
+        sta GRP0                ; 43
+        lda COL7,y              ; 47
+        sta GRP1                ; 50
+        stx GRP0                ; 53
+        lda COL11,y             ; 57
+        sta GRP1                ; 60
+        bit third               ; 63
+        nop                     ; 65
+        dey                     ; 67
+        cpy third               ; 70
+        sta HMOVE               ; 73: late, so 0 is 8 dots left
+        bne .row                ; 76, the next line's 0
+        IF >.row != >*
+            ECHO "the loop of the two lines of words crosses a page, at", .row
+            ERR
+        ENDIF
+        beq .band               ; always
+.out    sta WSYNC
+        jmp HiEnd
+BandEnd .byte 0, 6
 
 Dark    ldx #126                ; no picture: the same 128 lines
 .dark   sta WSYNC
         dex
         bne .dark
-        txa
-        beq CaGive              ; always
+        txa                     ; CaGive wants 0
+        jmp CaGive
 
 BarOne  .byte 0, $0F, $0F, $0F
 BarTwo  .byte 0, $3F, $7F, $FF
-SayCol  .byte $2E, $DE, $0E
 
 ; Scene: the landscape, 48 lines, from the RAM. Every line has a colour behind and
 ; one in front, all 40 squares of playfield, and 8 dots of a sprite: the sky's in the

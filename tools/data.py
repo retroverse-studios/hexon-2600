@@ -6,6 +6,7 @@ import os, sys
 
 import art, coins, qr, words as W
 from font import cells
+from ink import ink
 
 SAY = {                                 # what the screen says while the coins are thrown, two lines each
     "THINK": ("THINK OF YOUR QUESTION", "HOLD FIRE TO SHAKE"),
@@ -48,6 +49,9 @@ def main(out):
             if n % 4 == 0:
                 f.write(f"        org (SL_WORDS+{n // 4}) * $800\n        rorg $F000\n")
             f.write(f"; {fig.number}\n" + "".join(say(t) for p in pages(fig) for t in p))
+    with open(os.path.join(out, "say_ink.inc"), "w") as f:      # the colour of each line of them
+        for name, n in (("SayUp", 0), ("SayDown", 1)):
+            f.write(head * (n == 0) + f"{name}   .byte " + ",".join(f"${ink(p[n]):02X}" for p in SAY.values()) + "\n")
     with open(os.path.join(out, "say.inc"), "w") as f:
         f.write(head + "".join(f"SAY_{k} = {i}\n" for i, k in enumerate(SAY)))
         f.write(f"SAYS = {len(SAY)}\nSayWords\n" + "".join(say(t) for p in SAY.values() for t in p))

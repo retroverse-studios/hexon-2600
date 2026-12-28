@@ -49,3 +49,8 @@ The words take most of the cartridge, so it grew from 64K to 128K.
 - The line under the bars takes turns: FIRE TO BEGIN, and DOWN: HOW IT WORKS.
 - The page where HEXON plays in a browser had buttons for left, up and right, and none for down. It has one now. On a phone the buttons were also below the instructions, out of sight of the game, and they are straight under the picture now.
 - **The manual, on your phone.** Michael asked if the page could have a code for the manual, for somebody at an emulator with a phone beside them. Down again draws it. The address never changes, so the finished squares are in the cartridge and the console works nothing out.
+
+**White tells, yellow does, 2026-12-28.** Michael asked if the two lines of words could follow a standard: white for information, yellow for the stick and fire. There was none. So all five Fortune Machines have one rule now, in `tools/ink.py`, and one test for it.
+
+- Both lines were always one colour, because the lab kit draws them together. HEXON has its own loop for them now, borrowed from ESPERON's page of words, and it changes colour in the blank row between.
+- WARM, FUNNY and SERIOUS on the title were in the colour of those words. They are choices, so they are yellow. The words themselves keep their colours.

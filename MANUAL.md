@@ -15,6 +15,8 @@ Plug a joystick into the left port and turn the console on. The six bars under t
 
 Left and right choose the words: warm, funny or serious. Press fire to begin.
 
+**The colours of the words.** White tells you something. Yellow is something to do with the stick or fire. What the figures say is in the colour of the words you chose: peach, green or white.
+
 **In a hurry?** Push down on the title screen. One page says what you do, what the cartridge does with it, and what the answer is for. Push down again and it draws a QR code. Point a phone at it, and this manual opens there. Fire goes back.
 
 <div class="pair">

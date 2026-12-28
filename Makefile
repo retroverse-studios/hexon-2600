@@ -30,6 +30,7 @@ test: $(ROM)
 	python3 tests/test_words.py
 	python3 tests/test_game.py
 	python3 tests/test_how.py
+	python3 tests/test_ink.py
 
 # The web page's copies of the cartridge, its words and pictures, and its document
 # pages. Needs Pillow, Node, pandoc, Chrome and the studio's landing-kit beside this folder.

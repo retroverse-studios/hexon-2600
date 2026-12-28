@@ -19,6 +19,7 @@ voice   ds 1                    ; whose words: 0 warm, 1 funny, 2 serious
 cast    ds 6                    ; the lines as they were thrown, 6 to 9, the bottom one first
 loud    ds 1                    ; the sound, dying away
 view    ds 1                    ; what is over the bars: 0 the coins, 1 a landscape
+ink     ds 2                    ; the colours of the two lines of words: the lower, and the upper
 
 ; The game's.
 ROOM0

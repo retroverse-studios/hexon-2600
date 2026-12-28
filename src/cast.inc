@@ -153,6 +153,10 @@ WordCol .byte 12, 0, 12, 0
 Tell    ldy #$FF
         sty told
         tax
+        lda SayUp,x
+        sta ink+1
+        lda SayDown,x
+        sta ink
         lda SayLo,x
         ldy SayHi,x
         ldx #SL_SAY
@@ -177,13 +181,24 @@ Put     sta one
 .k      SET .k+1
         REPEND
         ENDM
+        include "say_ink.inc"
 SayLo   PAIRS SAYS, <
 SayHi   PAIRS SAYS, >
+
+; Voice: a figure's own words are in the voice's colour, both lines. Y is not kept.
+        SUBROUTINE
+Voice   ldy voice
+        lda SayCol,y
+        sta ink
+        sta ink+1
+        rts
+SayCol  .byte $2E, $DE, $0E
 
 ; Tale: page A of figure fig. 0 its name, 1 now, 2 what it turns into, 3 to 8 its lines.
         SUBROUTINE
 Tale    sta told
         tax
+        jsr Voice
         lda fig
         and #3
         tay
@@ -580,7 +595,8 @@ Page    sta page
         jmp Tale
 .none   lda #SAY_NONE
         jmp Tell
-.halves lda fig
+.halves jsr Voice
+        lda fig
         tax
         lda Halves,x            ; the lower half times 8, and the upper
         pha
