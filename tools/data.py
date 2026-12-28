@@ -15,6 +15,7 @@ SAY = {                                 # what the screen says while the coins a
     "EIGHT": ("EIGHT: A BROKEN LINE", ""),
     "NINE": ("NINE: A SOLID LINE,", "ABOUT TO CHANGE"),
     "END": ("FIRE: ANOTHER QUESTION", "UP: SEND TO MY PHONE"),
+    "HOW": ("DOWN: HOW IT WORKS", ""),      # the title's upper line, by turns
     "WARM": ("FIRE TO BEGIN", "< WARM WORDS >"),
     "FUNNY": ("FIRE TO BEGIN", "< FUNNY WORDS >"),
     "SERIOUS": ("FIRE TO BEGIN", "< SERIOUS WORDS >"),

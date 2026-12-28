@@ -30,6 +30,7 @@ Think of a question. Throw three coins six times. Each throw makes a line, solid
 - The phone. The link is seven digits: the six lines, and whose words.
 - It is a 128K cartridge now, on the lab kit. 56 of its 64 slices are used.
 - The box, the labels and the trailer. **Built.**
+- A page about how it works, behind down on the title, the same in every Fortune Machine, with a QR code behind it for the manual. **Built,** 2026-12-28.
 - A booklet of the 64 landscapes and all their words, with how to throw real coins. **Built,** 2026-12-27.
 - Next, *proposed*: the stalks. The words of figures 32 to 64 have been compared with Legge, and three lines changed.
 

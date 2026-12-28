@@ -4,13 +4,13 @@ An I Ching toy for the Atari 2600. Think of a question and throw three coins, si
 
 **[Throw the coins in your browser](https://hexon-2600.retroverse.studio/)**
 
-**Status, 2026-12-26:** it plays from the title screen to the last word, with a landscape for each of the 64 figures, three sets of words, and a QR code that takes the reading to a phone. There are a [box, a booklet and labels to print, and a trailer](https://hexon-2600.retroverse.studio/). The [booklet](https://hexon-2600.retroverse.studio/print/hexon-booklet.pdf) has all 64 landscapes and all the words. `tools/booklet.py` makes it from the cartridge's own files. The [manual](MANUAL.md) explains it all, the [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
+**Status, 2026-12-28:** it plays from the title screen to the last word, with a landscape for each of the 64 figures, three sets of words, and a QR code that takes the reading to a phone. There are a [box, a booklet and labels to print, and a trailer](https://hexon-2600.retroverse.studio/). The [booklet](https://hexon-2600.retroverse.studio/print/hexon-booklet.pdf) has all 64 landscapes and all the words. `tools/booklet.py` makes it from the cartridge's own files. The [manual](MANUAL.md) explains it all, the [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
 
 ## Try it
 
 `stella -bs 3E downloads/hexon.bin`, a 128K cartridge. F2 starts it again (Fn+F2 on a Mac laptop). The arrow keys and the space bar are the joystick.
 
-1. Choose warm, funny or serious words with left and right, and press fire.
+1. Choose warm, funny or serious words with left and right, and press fire. Down shows how it works, on one page, and down again draws a QR code that opens the manual on a phone.
 2. Hold fire to shake the coins, and let go to throw them. Do that six times. The figure builds from the bottom up.
 3. Press fire to turn the pages: the figure's two halves, its name, and how things are. A line that is about to change glows, and has a page of its own.
 4. The lines change. The new figure has its name, and what it is all turning into. Then fire starts another, and up sends the reading to a phone.

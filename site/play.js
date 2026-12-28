@@ -11,7 +11,7 @@ power.onclick = async () => {
     await player.start();
     player.sound(on);
     $('cover').hidden = true;
-    for (const id of ['fire', 'left', 'up', 'right']) $(id).disabled = false;
+    for (const id of ['fire', 'left', 'down', 'up', 'right']) $(id).disabled = false;
     screen.focus({ preventScroll: true });
   } catch (e) {
     power.disabled = false;
@@ -19,7 +19,7 @@ power.onclick = async () => {
   }
 };
 // Each button holds a key down for as long as it is held itself. The emulator reads keyCode.
-const pads = { fire: [' ', 32], left: ['ArrowLeft', 37], up: ['ArrowUp', 38], right: ['ArrowRight', 39] };
+const pads = { fire: [' ', 32], left: ['ArrowLeft', 37], down: ['ArrowDown', 40], up: ['ArrowUp', 38], right: ['ArrowRight', 39] };
 for (const [id, [key, code]] of Object.entries(pads)) {
   const b = $(id);
   let down = false;

@@ -1,6 +1,6 @@
 # How AI was used
 
-HEXON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-27: a brief, a cartridge that plays from beginning to end, a manual, a page to play it on, a box, labels, a trailer and a booklet.
+HEXON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-28: a brief, a cartridge that plays from beginning to end, a manual, a page to play it on, a box, labels, a trailer and a booklet.
 
 ## What generative AI models did
 
@@ -15,7 +15,7 @@ HEXON is made with the help of generative AI models. This page says what they di
 
 ## What I did
 
-I asked what could follow NUMERON, ASTRON and ARCANON, named the I Ching as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I threw the coins, said that it was fun, and that decided whether the words were worth writing. I agreed to a landscape for each figure, a title screen and the code for a phone. I asked what the I Ching is and why its lines change, and wanted the answer in the manual. I also asked whether the words could be warmer, funnier or more serious, and that is why there are three sets. I asked for a book of the landscapes and their meanings that people could download.
+I asked what could follow NUMERON, ASTRON and ARCANON, named the I Ching as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I threw the coins, said that it was fun, and that decided whether the words were worth writing. I agreed to a landscape for each figure, a title screen and the code for a phone. I asked what the I Ching is and why its lines change, and wanted the answer in the manual. I also asked whether the words could be warmer, funnier or more serious, and that is why there are three sets. I asked for a book of the landscapes and their meanings that people could download. I asked for a page about how it works in every Fortune Machine, the same in each, with a colour for each part, and for a code there that opens the manual on a phone.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
@@ -33,6 +33,7 @@ dasm, which builds the cartridge, and Stella, which plays it, were made by other
 - `tests/test_report.mjs` compares the page that a phone opens with the cartridge's words, for 3,000 readings.
 - `tools/booklet.py` stops if any of a figure's words are missing from its page of the booklet.
 - Two code readers read the QR code from a picture of the screen. The pages were opened by a program at phone and desktop sizes, which played a whole reading and looked for errors.
+- `tests/test_how.py` goes to the page about how it works and back 18 times, and compares it with its words, dot by dot and colour by colour. It compares the code for the manual square by square, and a program that reads QR codes reads it.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/hexon-2600/issues) or send a pull request.
 

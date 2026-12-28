@@ -16,7 +16,11 @@ $(GEN)/figures.inc: tools/data.py tools/words.py tools/coins.py tools/font.py to
 	python3 tools/words.py
 	python3 tools/data.py $(GEN)
 
-$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/figures.inc
+$(GEN)/how_pic.inc: tools/how.py tools/font.py words/how.txt
+	@mkdir -p $(GEN)
+	python3 tools/how.py $@
+
+$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/figures.inc $(GEN)/how_pic.inc
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/hexon.lst -sbuild/hexon.sym
 	@size=$$(wc -c < $@); if [ $$size -ne 131072 ]; then echo "FAIL: ROM is $$size bytes, not 131072"; exit 1; fi
 
@@ -25,6 +29,7 @@ test: $(ROM)
 	python3 tests/test_fair.py
 	python3 tests/test_words.py
 	python3 tests/test_game.py
+	python3 tests/test_how.py
 
 # The web page's copies of the cartridge, its words and pictures, and its document
 # pages. Needs Pillow, Node, pandoc, Chrome and the studio's landing-kit beside this folder.

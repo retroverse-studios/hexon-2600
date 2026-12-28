@@ -20,6 +20,9 @@ SL_QR           = 53            ; room 1: the QR code,
 SL_QRPATH       = 54            ; and where its squares are
 RAM_ART         = 1             ; the RAM bank a landscape is shown from,
 RAM_QR          = 2             ; and the QR code's
+SL_HOW          = 55            ; room 2: how it works, on one page
+ROOM_HOW        = 2
+HOW_BACK        = 0             ; the title's room, where it goes back to
 
 KIT_SCANLINES   = 1             ; a picture that does not flicker
 KIT_NO_MULTIPLY = 1
@@ -70,6 +73,11 @@ ZPEND
         org SL_QRPATH * $800
         rorg $F000
         include "qr_path.inc"
+
+        org SL_HOW * $800
+        rorg $F000
+        include "how.inc"
+        ECHO "slice 55, how it works:", [$F800 - *]d, "bytes free"
 
         SUBROUTINE              ; the kit's local labels start afresh
         include "kit_fixed.inc"

@@ -41,6 +41,8 @@ CaInit  lda rnd                 ; the first time, the title. When fire is let go
 .on     lda #$C0                ; fire brought us here. It is not a new press
         sta held
         lda state
+        cmp #S_TITLE            ; or down did, and it was the page about how it works
+        beq ToTitle
         cmp #S_END
         bne Again
         lda #0                  ; back from the phone: the lines, as they were left
@@ -250,9 +252,18 @@ Title   lda held
         cmp #$80
         bne .no
         jmp Again
-.no     jsr Whose
-        beq .same
-        jsr Named
+.no     lda joyNew
+        and #$20                ; down
+        beq .stay
+        lda #ROOM_HOW
+        sta nextroom
+        rts
+.stay   jsr Whose
+        bne .new
+        lda frame               ; the upper line takes turns with how it works
+        and #$7F
+        bne .same
+.new    jsr Named
 .same   lda clock
         cmp #150
         bcc .r
@@ -283,7 +294,14 @@ Any     lda rnd                 ; any six lines
 Named   lda voice
         clc
         adc #SAY_WARM
-        jmp Tell
+        jsr Tell
+        bit frame
+        bpl .fire
+        lda SayLo+SAY_HOW
+        sta one
+        lda SayHi+SAY_HOW
+        sta one+1
+.fire   rts
 
 ; Whose: left and right change whose words they are. Not 0 if they did.
         SUBROUTINE

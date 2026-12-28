@@ -160,7 +160,8 @@ def title(g):
     top, low = scenes.title()
     say("the title", g.land()[0], [scenes.line(h, y) for h in (top, low) for y in range(24)])
     for _ in range(4):
-        say("the title's words", g.said(), data.SAY[W.VOICES[g.z("voice")]])
+        upper, voice = g.said()                 # the upper line is by turns what fire does and what down does
+        say("the title's words", (upper in (data.SAY["WARM"][0], data.SAY["HOW"][0]), voice), (True, data.SAY[W.VOICES[g.z("voice")]][1]))
         g.press("R")
     g.press("L")
     say("the voice", g.z("voice"), 0)

@@ -15,6 +15,13 @@ Plug a joystick into the left port and turn the console on. The six bars under t
 
 Left and right choose the words: warm, funny or serious. Press fire to begin.
 
+**In a hurry?** Push down on the title screen. One page says what you do, what the cartridge does with it, and what the answer is for. Push down again and it draws a QR code. Point a phone at it, and this manual opens there. Fire goes back.
+
+<div class="pair">
+<img src="site/img/m-how.png" alt="WHAT YOU DO in yellow, WHAT IT DOES in blue and WHAT IT IS FOR in green, with two lines under each">
+<img src="site/img/m-manual.png" alt="A QR code in dark blue on white, filling the screen">
+</div>
+
 ## Throw the coins
 
 <div class="pair">
@@ -48,6 +55,7 @@ The coins give way to a landscape. Press fire to turn each page.
 | Fire | Turns the page |
 | Left, right | Choose the words, on the title screen and while you read |
 | Up, at the end | Sends the reading to your phone |
+| Down, on the title | Shows how it works, on one page. Down again: a code that opens this manual on a phone |
 | RESET | A new question, at any time |
 
 If nobody touches it for two minutes before the first throw, the title comes back. A reading waits for you as long as you like.

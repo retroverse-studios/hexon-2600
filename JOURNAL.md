@@ -42,3 +42,10 @@ The words take most of the cartridge, so it grew from 64K to 128K.
 - The trailer's three lines are three landscapes: thunder under a mountain, fire above a lake, and a dragon in heaven. All three turn up on the cartridge, and one becomes the next.
 
 **A booklet, 2026-12-27.** Michael asked if the landscapes and their meanings could be a book to download. The cartridge shows one figure at a time, and somebody could play for a year and miss a few. The booklet has a page for each, with its landscape, its six lines on the right colours, and all three sets of words side by side. That is the first place where you can see the three together. It also has a chart for finding a figure from its two halves, so it works with coins and no Atari at all. It is made from the cartridge's own files, so it cannot disagree with it.
+
+**How it works, 2026-12-28.** Michael asked for a short page on how it works in every Fortune Machine, all alike, with a colour for each part. ESPERON had it first. Down on the title opens it: what you do in yellow, what it does in blue, what it is for in green.
+
+- The cartridge only ever said which button to press. It never said what the machine was doing, or what to do with the answer.
+- The line under the bars takes turns: FIRE TO BEGIN, and DOWN: HOW IT WORKS.
+- The page where HEXON plays in a browser had buttons for left, up and right, and none for down. It has one now. On a phone the buttons were also below the instructions, out of sight of the game, and they are straight under the picture now.
+- **The manual, on your phone.** Michael asked if the page could have a code for the manual, for somebody at an emulator with a phone beside them. Down again draws it. The address never changes, so the finished squares are in the cartridge and the console works nothing out.

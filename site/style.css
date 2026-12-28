@@ -120,3 +120,11 @@ footer p { max-width: 46rem; }
   .doc .pair, .doc tr, .doc pre { break-inside: avoid; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* On a narrow screen the buttons come straight after the picture, so both can be seen at once. */
+@media (max-width: 52rem) {
+  .play > div:not(.screen) { display: contents; }
+  .play .act { order: 1; margin: 0; }
+  .play h2 { order: 2; margin: 0.5rem 0 0; }
+  .play ol, .play .small { order: 3; margin-top: 0; margin-bottom: 0; }
+}
