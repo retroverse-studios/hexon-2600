@@ -54,3 +54,5 @@ The words take most of the cartridge, so it grew from 64K to 128K.
 
 - Both lines were always one colour, because the lab kit draws them together. HEXON has its own loop for them now, borrowed from ESPERON's page of words, and it changes colour in the blank row between.
 - WARM, FUNNY and SERIOUS on the title were in the colour of those words. They are choices, so they are yellow. The words themselves keep their colours.
+
+**2026-12-30, for fun.** Michael wanted to be sure that people know these are for fun. The manual and the web pages said so, and the cartridge did not. He asked for it to be done the same way in all seven. Under WHAT IT IS FOR, the page behind DOWN said "AN OLD BOOK DESCRIBES IT. DOES IT HELP YOU THINK?" It starts with FUN. IT IS NOT SCIENCE. now. The web page has a part called "What this is", in the same words as the others, where it had one line at the foot.

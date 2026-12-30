@@ -2,7 +2,7 @@
 
 An I Ching toy for the Atari 2600. Think of a question and throw three coins, six times. The coins build a figure of six lines, and the cartridge tells you what it says.
 
-The coins are fair. The figures come from a very old book, the words are our own, and there is no scientific evidence that any of it works. Nothing here predicts anything. Please do not sell the house because of it.
+**It is for fun.** The coins are fair. The figures come from a very old book, the words are our own, and there is no scientific evidence that any of it works. Nothing here predicts anything. Please do not sell the house because of it.
 
 ## Switch it on
 
