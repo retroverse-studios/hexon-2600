@@ -19,6 +19,10 @@ I asked what could follow NUMERON, ASTRON and ARCANON, named the I Ching as one 
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
+## The song
+
+*Three Coins, Six Times*, the song on the game's page, is not in the cartridge. Generative AI models wrote its words, from the cartridge's manual and README, and made its music and singing. Michael Borck picked it by ear from three takes. [How the song was made](https://third-voice.retroverse.studio/making-of.html) is told in the Third Voice project, which keeps a song for each game.
+
 ## What AI did not make
 
 dasm, which builds the cartridge, and Stella, which plays it, were made by other people. So was [6502.ts](https://github.com/6502ts/6502.ts), by Christian Speckner and contributors, the emulator in the page. The fonts are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral. James Legge's translation of 1882 is out of copyright, and Wikisource has part of it. The I Ching is thousands of years old and the work of many hands. The three coins and the yarrow stalks are old ways of asking it. Other people wrote I Ching programs long before this one, and [the manual](MANUAL.md#earlier-work) lists the ones we found. The brief lists where the facts came from.
